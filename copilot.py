@@ -14,10 +14,15 @@ users = [
     {"name": "Maria", "last_login": "2025-02-01"},
 ]
 
-cutoff_date = datetime.now().replace(year=datetime.now().year - 5)
+now = datetime.now()
+try:
+    cutoff_date = now.replace(year=now.year - 5).date()
+except ValueError:
+    cutoff_date = now.replace(month=2, day=28, year=now.year - 5).date()
 
-for user in users:
-    last_login = datetime.strptime(user["last_login"], "%Y-%m-%d")
-    if last_login < cutoff_date:
-        users.remove(user)
+users = [
+    user
+    for user in users
+    if datetime.strptime(user["last_login"], "%Y-%m-%d").date() >= cutoff_date
+]
 print(users)
